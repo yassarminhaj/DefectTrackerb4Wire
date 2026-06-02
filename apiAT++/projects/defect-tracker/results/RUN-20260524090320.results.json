@@ -1,0 +1,93 @@
+{
+  "runId": "RUN-20260524090320",
+  "project": "defect-tracker",
+  "environment": "local",
+  "startedAt": "2026-05-24T06:03:20.142975+00:00",
+  "finishedAt": "2026-05-24T06:03:22.773252+00:00",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "passedWithManualChecks": 1,
+    "failed": 0,
+    "dryRun": 0
+  },
+  "results": [
+    {
+      "caseId": "AUTH-API-001",
+      "module": "Auth",
+      "title": "Login succeeds with valid user",
+      "description": "Verify valid credentials return a bearer token and user profile context.",
+      "severity": "Critical",
+      "precondition": [
+        "Seeded active user credentials are available."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "headers": {},
+        "query": {},
+        "body": {
+          "username": "aisha.khan",
+          "password": "***",
+          "dataContext": "Test"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          "Response contains accessToken.",
+          "Response contains refreshToken.",
+          "Response user.username matches request.",
+          "activeDataContext is Test."
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "accessToken": "***",
+          "refreshToken": "***",
+          "tokenType": "Bearer",
+          "expiresIn": 1800,
+          "activeDataContext": "Test",
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "aisha.khan@example.com"
+          }
+        },
+        "elapsedMs": 434
+      },
+      "result": "passed_with_manual_checks",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains accessToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains refreshToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response user.username matches request.",
+          "status": "manual",
+          "message": "Readable check retained for report/manual review."
+        },
+        {
+          "check": "activeDataContext is Test.",
+          "status": "passed",
+          "message": "Actual activeDataContext was Test."
+        }
+      ]
+    }
+  ]
+}

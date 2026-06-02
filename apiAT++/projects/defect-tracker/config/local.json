@@ -1,0 +1,33 @@
+{
+  "name": "local",
+  "baseUrl": "http://127.0.0.1:5000",
+  "secrets": {
+    "testUsername": "aisha.khan",
+    "testPassword": "Welcome123"
+  },
+  "staticData": {
+    "severities": {
+      "low": { "id": 1, "name": "Low" },
+      "medium": { "id": 2, "name": "Medium" },
+      "high": { "id": 3, "name": "High" },
+      "critical": { "id": 4, "name": "Critical" }
+    },
+    "priorities": {
+      "p4": { "id": 1, "name": "P4" },
+      "p3": { "id": 2, "name": "P3" },
+      "p2": { "id": 3, "name": "P2" },
+      "p1": { "id": 4, "name": "P1" }
+    }
+  },
+  "fixtureDefaults": {
+    "missingUserId": "00000000-0000-0000-0000-000000009001",
+    "missingProjectId": "00000000-0000-0000-0000-000000009002",
+    "missingEnvironmentId": "00000000-0000-0000-0000-000000009003",
+    "missingDefectId": "00000000-0000-0000-0000-000000009004",
+    "missingAttachmentId": "00000000-0000-0000-0000-000000009005",
+    "missingInlineAssetId": "00000000-0000-0000-0000-000000009006",
+    "missingCommentId": "00000000-0000-0000-0000-000000009007",
+    "missingReleaseId": "00000000-0000-0000-0000-000000009008"
+  },
+  "prepareCommonFixtures": true
+}

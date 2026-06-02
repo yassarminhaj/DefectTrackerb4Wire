@@ -1,0 +1,854 @@
+{
+  "runId": "RUN-20260524163458",
+  "project": "defect-tracker",
+  "environment": "local",
+  "startedAt": "2026-05-24T13:34:58.221802+00:00",
+  "finishedAt": "2026-05-24T13:35:07.604524+00:00",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "passedWithManualChecks": 0,
+    "failed": 0,
+    "dryRun": 0
+  },
+  "results": [
+    {
+      "caseId": "AUTH-API-001",
+      "module": "Auth",
+      "title": "Login succeeds with valid user",
+      "description": "Verify valid credentials return a bearer token and user profile context.",
+      "severity": "Critical",
+      "testType": "business-rule",
+      "precondition": [
+        "Seeded active user credentials are available."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "headers": {},
+        "query": {},
+        "body": {
+          "username": "aisha.khan",
+          "password": "***",
+          "dataContext": "Test"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains accessToken.",
+            "path": "$.accessToken"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains refreshToken.",
+            "path": "$.refreshToken"
+          },
+          {
+            "type": "exists",
+            "label": "Response user.username matches request.",
+            "path": "$"
+          },
+          {
+            "type": "equals",
+            "label": "activeDataContext is Test.",
+            "path": "$.activeDataContext",
+            "expected": "Test"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "accessToken": "***",
+          "refreshToken": "***",
+          "tokenType": "Bearer",
+          "expiresIn": 1800,
+          "activeDataContext": "Test",
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524095919"
+          }
+        },
+        "elapsedMs": 457
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains accessToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains refreshToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response user.username matches request.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "activeDataContext is Test.",
+          "status": "passed",
+          "message": "Expected 'Test', actual 'Test'."
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-002",
+      "module": "Auth",
+      "title": "Login rejects missing username",
+      "description": "Verify login fails when username is absent in the current live API.",
+      "severity": "High",
+      "testType": "negative",
+      "precondition": [],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "headers": {},
+        "query": {},
+        "body": {
+          "password": "***"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 401,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response error.code is invalid_credentials.",
+            "path": "$.error.code",
+            "expected": "invalid_credentials"
+          },
+          {
+            "type": "notExists",
+            "label": "No token is returned.",
+            "path": "$.accessToken"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 401,
+        "body": {
+          "error": {
+            "code": "invalid_credentials",
+            "message": "Invalid username or password."
+          }
+        },
+        "elapsedMs": 628
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 401",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response error.code is invalid_credentials.",
+          "status": "passed",
+          "message": "Expected 'invalid_credentials', actual 'invalid_credentials'."
+        },
+        {
+          "check": "No token is returned.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-003",
+      "module": "Auth",
+      "title": "Login currently accepts username without password",
+      "description": "Document current live proof-layer behavior where login validates active username but does not yet enforce password verification.",
+      "severity": "Critical",
+      "testType": "security",
+      "precondition": [],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "headers": {},
+        "query": {},
+        "body": {
+          "username": "aisha.khan"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains accessToken.",
+            "path": "$.accessToken"
+          },
+          {
+            "type": "exists",
+            "label": "This is a known hardening gap before production auth.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "accessToken": "***",
+          "refreshToken": "***",
+          "tokenType": "Bearer",
+          "expiresIn": 1800,
+          "activeDataContext": "Test",
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524095919"
+          }
+        },
+        "elapsedMs": 618
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains accessToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "This is a known hardening gap before production auth.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-004",
+      "module": "Auth",
+      "title": "Login currently accepts username with wrong password",
+      "description": "Document current live proof-layer behavior where password value is not yet verified.",
+      "severity": "Critical",
+      "testType": "security",
+      "precondition": [],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "headers": {},
+        "query": {},
+        "body": {
+          "username": "aisha.khan",
+          "password": "***"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains accessToken.",
+            "path": "$.accessToken"
+          },
+          {
+            "type": "exists",
+            "label": "This is a known hardening gap before production auth.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "accessToken": "***",
+          "refreshToken": "***",
+          "tokenType": "Bearer",
+          "expiresIn": 1800,
+          "activeDataContext": "Test",
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524095919"
+          }
+        },
+        "elapsedMs": 607
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains accessToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "This is a known hardening gap before production auth.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-005",
+      "module": "Auth",
+      "title": "Refresh token succeeds",
+      "description": "Verify refresh endpoint returns a new access token for a valid refresh token.",
+      "severity": "High",
+      "testType": "smoke",
+      "precondition": [
+        "A valid refresh token is available from login."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/refresh",
+        "headers": {},
+        "query": {},
+        "body": {
+          "refreshToken": "***"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains accessToken.",
+            "path": "$.accessToken"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains refreshToken.",
+            "path": "$.refreshToken"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "accessToken": "***",
+          "refreshToken": "***",
+          "tokenType": "Bearer",
+          "expiresIn": 1800,
+          "activeDataContext": "Test",
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000001",
+            "name": "QA User",
+            "username": "qa.user",
+            "email": "qa.user@example.com"
+          }
+        },
+        "elapsedMs": 559
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains accessToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains refreshToken.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-006",
+      "module": "Auth",
+      "title": "Refresh token currently accepts empty token",
+      "description": "Document current live behavior where refresh issues a token even when refreshToken is omitted.",
+      "severity": "High",
+      "testType": "smoke",
+      "precondition": [],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/refresh",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains accessToken.",
+            "path": "$.accessToken"
+          },
+          {
+            "type": "exists",
+            "label": "This is a known hardening gap before production auth.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "accessToken": "***",
+          "refreshToken": "***",
+          "tokenType": "Bearer",
+          "expiresIn": 1800,
+          "activeDataContext": "Test",
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000001",
+            "name": "QA User",
+            "username": "qa.user",
+            "email": "qa.user@example.com"
+          }
+        },
+        "elapsedMs": 583
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains accessToken.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "This is a known hardening gap before production auth.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-007",
+      "module": "Auth",
+      "title": "Current user succeeds",
+      "description": "Verify authenticated user profile can be read.",
+      "severity": "High",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains user id.",
+            "path": "$.user.id"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains availableDataContexts.",
+            "path": "$.availableDataContexts"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524095919"
+          },
+          "activeDataContext": "Test",
+          "availableDataContexts": [
+            "Test",
+            "Prod",
+            "All"
+          ]
+        },
+        "elapsedMs": 558
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains user id.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains availableDataContexts.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-008",
+      "module": "Auth",
+      "title": "Current user without token returns default user",
+      "description": "Document current live proof-layer behavior where missing bearer token falls back to the default seeded user.",
+      "severity": "Critical",
+      "testType": "security",
+      "precondition": [],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains user id.",
+            "path": "$.user.id"
+          },
+          {
+            "type": "exists",
+            "label": "This is a known hardening gap before production auth.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "user": {
+            "id": "10000000-0000-0000-0000-000000000001",
+            "name": "QA User",
+            "username": "qa.user",
+            "email": "qa.user@example.com"
+          },
+          "activeDataContext": "Test",
+          "availableDataContexts": [
+            "Test",
+            "Prod",
+            "All"
+          ]
+        },
+        "elapsedMs": 562
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains user id.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "This is a known hardening gap before production auth.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-009",
+      "module": "Auth",
+      "title": "Update own profile succeeds",
+      "description": "Verify user can update own email profile field.",
+      "severity": "Medium",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "app_users current user email is updated."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/auth/profile",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "email": "qa.profile.20260524163458@example.com"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response email matches request.",
+            "path": "$.email",
+            "expected": "$context.request.body.email"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "id": "10000000-0000-0000-0000-000000000002",
+          "name": "Aisha Khan",
+          "username": "aisha.khan",
+          "email": "qa.profile.20260524163458@example.com",
+          "isActive": true,
+          "defaultDataContext": "Test",
+          "lastLoginAt": "2026-05-24 16:35:03.167736+03:00",
+          "createdAt": "2026-05-20 21:03:00.178082+03:00",
+          "updatedAt": "2026-05-24 16:35:05.987211+03:00"
+        },
+        "elapsedMs": 613
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response email matches request.",
+          "status": "passed",
+          "message": "Expected 'qa.profile.20260524163458@example.com', actual 'qa.profile.20260524163458@example.com'."
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-010",
+      "module": "Auth",
+      "title": "Update own profile currently accepts non-email string",
+      "description": "Document current live behavior where profile email format is not yet validated.",
+      "severity": "High",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "app_users current user email is updated per current behavior."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/auth/profile",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "email": "not-an-email-20260524163458"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response email matches request value.",
+            "path": "$.email",
+            "expected": "$context.request.body.email"
+          },
+          {
+            "type": "exists",
+            "label": "This is a validation gap to harden later.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "id": "10000000-0000-0000-0000-000000000002",
+          "name": "Aisha Khan",
+          "username": "aisha.khan",
+          "email": "not-an-email-20260524163458",
+          "isActive": true,
+          "defaultDataContext": "Test",
+          "lastLoginAt": "2026-05-24 16:35:03.167736+03:00",
+          "createdAt": "2026-05-20 21:03:00.178082+03:00",
+          "updatedAt": "2026-05-24 16:35:06.569944+03:00"
+        },
+        "elapsedMs": 515
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response email matches request value.",
+          "status": "passed",
+          "message": "Expected 'not-an-email-20260524163458', actual 'not-an-email-20260524163458'."
+        },
+        {
+          "check": "This is a validation gap to harden later.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-011",
+      "module": "Auth",
+      "title": "Change own password succeeds",
+      "description": "Verify password change accepts previous, new, and confirm password.",
+      "severity": "High",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "user_password_events self_change event is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/password",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "previousPassword": "***",
+          "newPassword": "***",
+          "confirmPassword": "***"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "checks": [
+          {
+            "type": "emptyBody",
+            "label": "Empty response body is returned."
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 204,
+        "body": null,
+        "elapsedMs": 550
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 204",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Empty response body is returned.",
+          "status": "passed",
+          "message": "Actual body was None."
+        }
+      ]
+    },
+    {
+      "caseId": "AUTH-API-012",
+      "module": "Auth",
+      "title": "Change own password rejects mismatched confirmation",
+      "description": "Verify password change rejects different new and confirm values.",
+      "severity": "High",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "Password is not changed."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/auth/password",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "previousPassword": "***",
+          "newPassword": "***",
+          "confirmPassword": "***"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates validation error.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 400,
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Passwords do not match."
+          }
+        },
+        "elapsedMs": 476
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 400",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates validation error.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  ]
+}

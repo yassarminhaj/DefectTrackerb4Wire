@@ -1,0 +1,2491 @@
+{
+  "projectName": "DefectTracker",
+  "startedAt": "2026-05-24T14:29:13+00:00",
+  "schemaPath": "Y:\\SoftwareProjects\\FlaskProjects\\DefectTracking\\Tool_SourceCode\\defect-tracker\\database\\schema.sql",
+  "seedPath": "Y:\\SoftwareProjects\\FlaskProjects\\DefectTracking\\Tool_SourceCode\\defect-tracker\\database\\seed.sql",
+  "storiesPath": "Y:\\SoftwareProjects\\FlaskProjects\\DefectTracking\\Tool_SourceCode\\defect-tracker\\database\\user_stories.md",
+  "configPath": "Y:\\SoftwareProjects\\FlaskProjects\\DefectTracking\\Tool_SourceCode\\defect-tracker\\database\\dbat.config.json",
+  "dbUrl": "postgresql://postgres:***@localhost:5432/defect_tracker_dbat",
+  "summary": {
+    "total": 275,
+    "passed": 275,
+    "failed": 0
+  },
+  "results": [
+    {
+      "test_id": "DBAT-STRUCT-TABLE-app_users",
+      "name": "Table exists: app_users",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-app_users",
+      "name": "Primary key exists: app_users",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-app_users",
+      "name": "Foreign key count: app_users",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 2",
+      "actual": 2
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.id",
+      "name": "Column exists: app_users.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.name",
+      "name": "Column exists: app_users.name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.name",
+      "name": "Column is not nullable: app_users.name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.email",
+      "name": "Column exists: app_users.email",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.email",
+      "name": "Column is not nullable: app_users.email",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.username",
+      "name": "Column exists: app_users.username",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.username",
+      "name": "Column is not nullable: app_users.username",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.password_hash",
+      "name": "Column exists: app_users.password_hash",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.password_hash",
+      "name": "Column is not nullable: app_users.password_hash",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.is_active",
+      "name": "Column exists: app_users.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.is_active",
+      "name": "Column is not nullable: app_users.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.default_data_context",
+      "name": "Column exists: app_users.default_data_context",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.default_data_context",
+      "name": "Column is not nullable: app_users.default_data_context",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.last_login_at",
+      "name": "Column exists: app_users.last_login_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.created_at",
+      "name": "Column exists: app_users.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.created_at",
+      "name": "Column is not nullable: app_users.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.created_by_user_id",
+      "name": "Column exists: app_users.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.updated_at",
+      "name": "Column exists: app_users.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-app_users.updated_at",
+      "name": "Column is not nullable: app_users.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-app_users.updated_by_user_id",
+      "name": "Column exists: app_users.updated_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-user_password_events",
+      "name": "Table exists: user_password_events",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-user_password_events",
+      "name": "Primary key exists: user_password_events",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-user_password_events",
+      "name": "Foreign key count: user_password_events",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 2",
+      "actual": 2
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-user_password_events.id",
+      "name": "Column exists: user_password_events.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-user_password_events.user_id",
+      "name": "Column exists: user_password_events.user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-user_password_events.user_id",
+      "name": "Column is not nullable: user_password_events.user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-user_password_events.changed_by_user_id",
+      "name": "Column exists: user_password_events.changed_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-user_password_events.change_type",
+      "name": "Column exists: user_password_events.change_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-user_password_events.change_type",
+      "name": "Column is not nullable: user_password_events.change_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-user_password_events.changed_at",
+      "name": "Column exists: user_password_events.changed_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-user_password_events.changed_at",
+      "name": "Column is not nullable: user_password_events.changed_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-user_password_events.notes",
+      "name": "Column exists: user_password_events.notes",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-projects",
+      "name": "Table exists: projects",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-projects",
+      "name": "Primary key exists: projects",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-projects",
+      "name": "Foreign key count: projects",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 2",
+      "actual": 2
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.id",
+      "name": "Column exists: projects.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.project_name",
+      "name": "Column exists: projects.project_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-projects.project_name",
+      "name": "Column is not nullable: projects.project_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.description",
+      "name": "Column exists: projects.description",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.is_active",
+      "name": "Column exists: projects.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-projects.is_active",
+      "name": "Column is not nullable: projects.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.created_at",
+      "name": "Column exists: projects.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-projects.created_at",
+      "name": "Column is not nullable: projects.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.created_by_user_id",
+      "name": "Column exists: projects.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.updated_at",
+      "name": "Column exists: projects.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-projects.updated_at",
+      "name": "Column is not nullable: projects.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-projects.updated_by_user_id",
+      "name": "Column exists: projects.updated_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-environments",
+      "name": "Table exists: environments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-environments",
+      "name": "Primary key exists: environments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-environments",
+      "name": "Foreign key count: environments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 2",
+      "actual": 2
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.id",
+      "name": "Column exists: environments.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.environment_name",
+      "name": "Column exists: environments.environment_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-environments.environment_name",
+      "name": "Column is not nullable: environments.environment_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.environment_scope",
+      "name": "Column exists: environments.environment_scope",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-environments.environment_scope",
+      "name": "Column is not nullable: environments.environment_scope",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.description",
+      "name": "Column exists: environments.description",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.is_active",
+      "name": "Column exists: environments.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-environments.is_active",
+      "name": "Column is not nullable: environments.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.sort_order",
+      "name": "Column exists: environments.sort_order",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-environments.sort_order",
+      "name": "Column is not nullable: environments.sort_order",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.created_at",
+      "name": "Column exists: environments.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-environments.created_at",
+      "name": "Column is not nullable: environments.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.created_by_user_id",
+      "name": "Column exists: environments.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.updated_at",
+      "name": "Column exists: environments.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-environments.updated_at",
+      "name": "Column is not nullable: environments.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-environments.updated_by_user_id",
+      "name": "Column exists: environments.updated_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-releases",
+      "name": "Table exists: releases",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-releases",
+      "name": "Primary key exists: releases",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-releases",
+      "name": "Foreign key count: releases",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 3",
+      "actual": 3
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.id",
+      "name": "Column exists: releases.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.project_id",
+      "name": "Column exists: releases.project_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.release_version",
+      "name": "Column exists: releases.release_version",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-releases.release_version",
+      "name": "Column is not nullable: releases.release_version",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.planned_deployment_date",
+      "name": "Column exists: releases.planned_deployment_date",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.actual_deployment_date",
+      "name": "Column exists: releases.actual_deployment_date",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.is_active",
+      "name": "Column exists: releases.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-releases.is_active",
+      "name": "Column is not nullable: releases.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.created_at",
+      "name": "Column exists: releases.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-releases.created_at",
+      "name": "Column is not nullable: releases.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.created_by_user_id",
+      "name": "Column exists: releases.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.updated_at",
+      "name": "Column exists: releases.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-releases.updated_at",
+      "name": "Column is not nullable: releases.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-releases.updated_by_user_id",
+      "name": "Column exists: releases.updated_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-severity_levels",
+      "name": "Table exists: severity_levels",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-severity_levels",
+      "name": "Primary key exists: severity_levels",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-severity_levels",
+      "name": "Foreign key count: severity_levels",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 0",
+      "actual": 0
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-severity_levels.id",
+      "name": "Column exists: severity_levels.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-severity_levels.severity_name",
+      "name": "Column exists: severity_levels.severity_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-severity_levels.severity_name",
+      "name": "Column is not nullable: severity_levels.severity_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-severity_levels.severity_rank",
+      "name": "Column exists: severity_levels.severity_rank",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-severity_levels.severity_rank",
+      "name": "Column is not nullable: severity_levels.severity_rank",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-severity_levels.color_token",
+      "name": "Column exists: severity_levels.color_token",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-severity_levels.is_active",
+      "name": "Column exists: severity_levels.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-severity_levels.is_active",
+      "name": "Column is not nullable: severity_levels.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-priority_levels",
+      "name": "Table exists: priority_levels",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-priority_levels",
+      "name": "Primary key exists: priority_levels",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-priority_levels",
+      "name": "Foreign key count: priority_levels",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 0",
+      "actual": 0
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-priority_levels.id",
+      "name": "Column exists: priority_levels.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-priority_levels.priority_name",
+      "name": "Column exists: priority_levels.priority_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-priority_levels.priority_name",
+      "name": "Column is not nullable: priority_levels.priority_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-priority_levels.priority_rank",
+      "name": "Column exists: priority_levels.priority_rank",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-priority_levels.priority_rank",
+      "name": "Column is not nullable: priority_levels.priority_rank",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-priority_levels.is_active",
+      "name": "Column exists: priority_levels.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-priority_levels.is_active",
+      "name": "Column is not nullable: priority_levels.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-workflow_definitions",
+      "name": "Table exists: workflow_definitions",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-workflow_definitions",
+      "name": "Primary key exists: workflow_definitions",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-workflow_definitions",
+      "name": "Foreign key count: workflow_definitions",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 2",
+      "actual": 2
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.id",
+      "name": "Column exists: workflow_definitions.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.workflow_name",
+      "name": "Column exists: workflow_definitions.workflow_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_definitions.workflow_name",
+      "name": "Column is not nullable: workflow_definitions.workflow_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.diagram_json",
+      "name": "Column exists: workflow_definitions.diagram_json",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_definitions.diagram_json",
+      "name": "Column is not nullable: workflow_definitions.diagram_json",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.version_no",
+      "name": "Column exists: workflow_definitions.version_no",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_definitions.version_no",
+      "name": "Column is not nullable: workflow_definitions.version_no",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.is_active",
+      "name": "Column exists: workflow_definitions.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_definitions.is_active",
+      "name": "Column is not nullable: workflow_definitions.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.created_at",
+      "name": "Column exists: workflow_definitions.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_definitions.created_at",
+      "name": "Column is not nullable: workflow_definitions.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.created_by_user_id",
+      "name": "Column exists: workflow_definitions.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.updated_at",
+      "name": "Column exists: workflow_definitions.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_definitions.updated_at",
+      "name": "Column is not nullable: workflow_definitions.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_definitions.updated_by_user_id",
+      "name": "Column exists: workflow_definitions.updated_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-workflow_transitions",
+      "name": "Table exists: workflow_transitions",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-workflow_transitions",
+      "name": "Primary key exists: workflow_transitions",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-workflow_transitions",
+      "name": "Foreign key count: workflow_transitions",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.id",
+      "name": "Column exists: workflow_transitions.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.workflow_definition_id",
+      "name": "Column exists: workflow_transitions.workflow_definition_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_transitions.workflow_definition_id",
+      "name": "Column is not nullable: workflow_transitions.workflow_definition_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.from_status",
+      "name": "Column exists: workflow_transitions.from_status",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_transitions.from_status",
+      "name": "Column is not nullable: workflow_transitions.from_status",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.to_status",
+      "name": "Column exists: workflow_transitions.to_status",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_transitions.to_status",
+      "name": "Column is not nullable: workflow_transitions.to_status",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.display_order",
+      "name": "Column exists: workflow_transitions.display_order",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_transitions.display_order",
+      "name": "Column is not nullable: workflow_transitions.display_order",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.is_active",
+      "name": "Column exists: workflow_transitions.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_transitions.is_active",
+      "name": "Column is not nullable: workflow_transitions.is_active",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-workflow_transitions.created_at",
+      "name": "Column exists: workflow_transitions.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-workflow_transitions.created_at",
+      "name": "Column is not nullable: workflow_transitions.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-defects",
+      "name": "Table exists: defects",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-defects",
+      "name": "Primary key exists: defects",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-defects",
+      "name": "Foreign key count: defects",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 8",
+      "actual": 8
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.id",
+      "name": "Column exists: defects.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.defect_key",
+      "name": "Column exists: defects.defect_key",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.defect_key",
+      "name": "Column is not nullable: defects.defect_key",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.title",
+      "name": "Column exists: defects.title",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.title",
+      "name": "Column is not nullable: defects.title",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.description",
+      "name": "Column exists: defects.description",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.description",
+      "name": "Column is not nullable: defects.description",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.project_id",
+      "name": "Column exists: defects.project_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.project_id",
+      "name": "Column is not nullable: defects.project_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.module_component",
+      "name": "Column exists: defects.module_component",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.environment_id",
+      "name": "Column exists: defects.environment_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.environment_id",
+      "name": "Column is not nullable: defects.environment_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.severity_id",
+      "name": "Column exists: defects.severity_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.severity_id",
+      "name": "Column is not nullable: defects.severity_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.priority_id",
+      "name": "Column exists: defects.priority_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.priority_id",
+      "name": "Column is not nullable: defects.priority_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.current_status",
+      "name": "Column exists: defects.current_status",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.current_status",
+      "name": "Column is not nullable: defects.current_status",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.assigned_to_user_id",
+      "name": "Column exists: defects.assigned_to_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.assigned_to_user_id",
+      "name": "Column is not nullable: defects.assigned_to_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.created_by_user_id",
+      "name": "Column exists: defects.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.created_by_user_id",
+      "name": "Column is not nullable: defects.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.steps_html",
+      "name": "Column exists: defects.steps_html",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.expected_result",
+      "name": "Column exists: defects.expected_result",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.expected_result",
+      "name": "Column is not nullable: defects.expected_result",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.actual_result",
+      "name": "Column exists: defects.actual_result",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.actual_result",
+      "name": "Column is not nullable: defects.actual_result",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.fixed_in_release_id",
+      "name": "Column exists: defects.fixed_in_release_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.fix_date",
+      "name": "Column exists: defects.fix_date",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.closure_date",
+      "name": "Column exists: defects.closure_date",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.created_at",
+      "name": "Column exists: defects.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.created_at",
+      "name": "Column is not nullable: defects.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.updated_at",
+      "name": "Column exists: defects.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.updated_at",
+      "name": "Column is not nullable: defects.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.updated_by_user_id",
+      "name": "Column exists: defects.updated_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defects.is_deleted",
+      "name": "Column exists: defects.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defects.is_deleted",
+      "name": "Column is not nullable: defects.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-defect_inline_assets",
+      "name": "Table exists: defect_inline_assets",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-defect_inline_assets",
+      "name": "Primary key exists: defect_inline_assets",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-defect_inline_assets",
+      "name": "Foreign key count: defect_inline_assets",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 3",
+      "actual": 3
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.id",
+      "name": "Column exists: defect_inline_assets.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.defect_id",
+      "name": "Column exists: defect_inline_assets.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_inline_assets.defect_id",
+      "name": "Column is not nullable: defect_inline_assets.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.asset_kind",
+      "name": "Column exists: defect_inline_assets.asset_kind",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_inline_assets.asset_kind",
+      "name": "Column is not nullable: defect_inline_assets.asset_kind",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.original_filename",
+      "name": "Column exists: defect_inline_assets.original_filename",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.storage_key",
+      "name": "Column exists: defect_inline_assets.storage_key",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_inline_assets.storage_key",
+      "name": "Column is not nullable: defect_inline_assets.storage_key",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.content_type",
+      "name": "Column exists: defect_inline_assets.content_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_inline_assets.content_type",
+      "name": "Column is not nullable: defect_inline_assets.content_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.file_size_bytes",
+      "name": "Column exists: defect_inline_assets.file_size_bytes",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.width_px",
+      "name": "Column exists: defect_inline_assets.width_px",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.height_px",
+      "name": "Column exists: defect_inline_assets.height_px",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.created_by_user_id",
+      "name": "Column exists: defect_inline_assets.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.created_at",
+      "name": "Column exists: defect_inline_assets.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_inline_assets.created_at",
+      "name": "Column is not nullable: defect_inline_assets.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.is_deleted",
+      "name": "Column exists: defect_inline_assets.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_inline_assets.is_deleted",
+      "name": "Column is not nullable: defect_inline_assets.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.deleted_at",
+      "name": "Column exists: defect_inline_assets.deleted_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_inline_assets.deleted_by_user_id",
+      "name": "Column exists: defect_inline_assets.deleted_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-defect_attachments",
+      "name": "Table exists: defect_attachments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-defect_attachments",
+      "name": "Primary key exists: defect_attachments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-defect_attachments",
+      "name": "Foreign key count: defect_attachments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 3",
+      "actual": 3
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.id",
+      "name": "Column exists: defect_attachments.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.defect_id",
+      "name": "Column exists: defect_attachments.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_attachments.defect_id",
+      "name": "Column is not nullable: defect_attachments.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.original_filename",
+      "name": "Column exists: defect_attachments.original_filename",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_attachments.original_filename",
+      "name": "Column is not nullable: defect_attachments.original_filename",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.storage_key",
+      "name": "Column exists: defect_attachments.storage_key",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_attachments.storage_key",
+      "name": "Column is not nullable: defect_attachments.storage_key",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.content_type",
+      "name": "Column exists: defect_attachments.content_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.file_extension",
+      "name": "Column exists: defect_attachments.file_extension",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.file_size_bytes",
+      "name": "Column exists: defect_attachments.file_size_bytes",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_attachments.file_size_bytes",
+      "name": "Column is not nullable: defect_attachments.file_size_bytes",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.uploaded_by_user_id",
+      "name": "Column exists: defect_attachments.uploaded_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.uploaded_at",
+      "name": "Column exists: defect_attachments.uploaded_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_attachments.uploaded_at",
+      "name": "Column is not nullable: defect_attachments.uploaded_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.is_deleted",
+      "name": "Column exists: defect_attachments.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_attachments.is_deleted",
+      "name": "Column is not nullable: defect_attachments.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.deleted_at",
+      "name": "Column exists: defect_attachments.deleted_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_attachments.deleted_by_user_id",
+      "name": "Column exists: defect_attachments.deleted_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-defect_comments",
+      "name": "Table exists: defect_comments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-defect_comments",
+      "name": "Primary key exists: defect_comments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-defect_comments",
+      "name": "Foreign key count: defect_comments",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 3",
+      "actual": 3
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.id",
+      "name": "Column exists: defect_comments.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.defect_id",
+      "name": "Column exists: defect_comments.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_comments.defect_id",
+      "name": "Column is not nullable: defect_comments.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.comment_text",
+      "name": "Column exists: defect_comments.comment_text",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_comments.comment_text",
+      "name": "Column is not nullable: defect_comments.comment_text",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.created_by_user_id",
+      "name": "Column exists: defect_comments.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_comments.created_by_user_id",
+      "name": "Column is not nullable: defect_comments.created_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.created_at",
+      "name": "Column exists: defect_comments.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_comments.created_at",
+      "name": "Column is not nullable: defect_comments.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.updated_at",
+      "name": "Column exists: defect_comments.updated_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.is_deleted",
+      "name": "Column exists: defect_comments.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_comments.is_deleted",
+      "name": "Column is not nullable: defect_comments.is_deleted",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.deleted_at",
+      "name": "Column exists: defect_comments.deleted_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_comments.deleted_by_user_id",
+      "name": "Column exists: defect_comments.deleted_by_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-TABLE-defect_history_events",
+      "name": "Table exists: defect_history_events",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-PK-defect_history_events",
+      "name": "Primary key exists: defect_history_events",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 1",
+      "actual": 1
+    },
+    {
+      "test_id": "DBAT-STRUCT-FK-defect_history_events",
+      "name": "Foreign key count: defect_history_events",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": ">= 2",
+      "actual": 2
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.id",
+      "name": "Column exists: defect_history_events.id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.defect_id",
+      "name": "Column exists: defect_history_events.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_history_events.defect_id",
+      "name": "Column is not nullable: defect_history_events.defect_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.event_batch_id",
+      "name": "Column exists: defect_history_events.event_batch_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_history_events.event_batch_id",
+      "name": "Column is not nullable: defect_history_events.event_batch_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.event_type",
+      "name": "Column exists: defect_history_events.event_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_history_events.event_type",
+      "name": "Column is not nullable: defect_history_events.event_type",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.field_name",
+      "name": "Column exists: defect_history_events.field_name",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.old_value",
+      "name": "Column exists: defect_history_events.old_value",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.new_value",
+      "name": "Column exists: defect_history_events.new_value",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.metadata_json",
+      "name": "Column exists: defect_history_events.metadata_json",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_history_events.metadata_json",
+      "name": "Column is not nullable: defect_history_events.metadata_json",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.actor_user_id",
+      "name": "Column exists: defect_history_events.actor_user_id",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-COLUMN-defect_history_events.created_at",
+      "name": "Column exists: defect_history_events.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-STRUCT-NOTNULL-defect_history_events.created_at",
+      "name": "Column is not nullable: defect_history_events.created_at",
+      "status": "passed",
+      "category": "structural",
+      "detail": "",
+      "expected": "NO",
+      "actual": "NO"
+    },
+    {
+      "test_id": "DBAT-BIZ-001",
+      "name": "Severity seed data has four active levels",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-002",
+      "name": "Priority seed data has four active levels",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-003",
+      "name": "Active project operational defect count excludes inactive projects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-004",
+      "name": "Inactive project defects are retained for audit/history",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-005",
+      "name": "Test context returns only active Test environment defects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-006",
+      "name": "Prod context returns only active Prod environment defects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-007",
+      "name": "InProgress allows Fixed and Rejected only",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-008",
+      "name": "Rejected has no allowed next status",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-009",
+      "name": "Defects do not use statuses outside active workflow status set",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-010",
+      "name": "Release rollout contents are derived from defects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-011",
+      "name": "Inline assets link to existing defects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-012",
+      "name": "Attachments link to existing defects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-013",
+      "name": "Comments link to existing defects",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-014",
+      "name": "History events have event batch IDs",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test_id": "DBAT-BIZ-015",
+      "name": "One seeded save action groups multiple history rows",
+      "status": "passed",
+      "category": "business",
+      "detail": "",
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+-> Are we maintaining a dedicated table to log each and every activity happening on the app. Table or config or where ever, if you are already doing so let me know how.
+
+-> `app_users` to retain a table and another extension table to maintain user interaction and events as it evolves! tell me which is better? also we are maintaining `user_password_events` , which is more of a cleaner design?
+
+--------------------------------
+
+app_users = current truth of the user
+user_password_events = security-specific password audit
+defect_history_events = user-facing defect timeline
+
+If you want to migrate storage later, it becomes harder because the defect content is split between DB and filesystem.
+
+final decision-
+
+defect_inline_assets: screenshots/images embedded inside Steps to Replicate
+defect_attachments: standalone files attached to the defect
+defect_comments: user discussion/comments
+defect_history_events: audit/timeline of meaningful defect activity
+
+=================================
+
+-> `project_modules` can this not be managed by projects and defect table as this information might go in defect. Morefully what are you going to store in the description column of this table?
+- we drop it, we live only with projects table.
+
+===================================
+
+-> `releases` table perhaps should also hold all the defect ids which are supposedly going to get rolled out in that release. The way it works is the defects when developer marks it fixed he is to update the release date and number.
+-- no not required, they get quired with a simple select and it makes sense.
+---------------------------
+
+-> In general I want to understand the `updated_by_user_id` and `created_by_user_id` differences, what happens one or the other when create or update actions are performed
+
+-> `workflow_configurations` , `workflow_nodes`, `workflow_edges` all three need to be reworked, we will brainstorm
+
+-> `current_status_node_id` from defects table is a 
+    select allowed_status from workflow_table where current_status = 'theStatus'
+    workflow table gets populated once a workflow is saved, the Allowed transitions values are submitted here
+--------------------------
+refined back to 2 tables one holds the structure in json and other hold transitions.
+---------------------------------------------------------------------------------------
+
+
+-> `dashboard_views` and `dashboard_widgets` do we not build it with code dynamically , why are we making separate tables.
+
+Their is a trade of between having many table in comparison to few tables with many columns and every record in the table keeps a track of the tables evolution. I have had several debates and would still want to further reason and question you on the suggested db architecture.
+
+

@@ -1,0 +1,450 @@
+{
+  "runId": "RUN-20260524090135",
+  "project": "defect-tracker",
+  "environment": "local",
+  "startedAt": "2026-05-24T06:01:35.550499+00:00",
+  "finishedAt": "2026-05-24T06:01:43.298468+00:00",
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "passedWithManualChecks": 0,
+    "failed": 0,
+    "dryRun": 0
+  },
+  "results": [
+    {
+      "caseId": "DEFECT-API-001",
+      "module": "Defects",
+      "title": "List defects succeeds",
+      "description": "Verify defect list returns paginated defects.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "Bearer live.10000000-0000-0000-0000-000000000002.73f0fb09-432a-4825-9cd4-7fe465dd0116"
+        },
+        "query": {
+          "page": 1,
+          "pageSize": 10
+        },
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          "Response contains items array.",
+          "Response contains pagination."
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "26ec5b25-8811-430f-b323-d116f4e33169",
+              "defectKey": "DF-1049",
+              "title": "Fixture defect 20260524090135",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:01:40.953794+03:00",
+              "updatedAt": "2026-05-24 09:01:40.953794+03:00"
+            },
+            {
+              "id": "317d956e-faf8-472d-abfa-e35488e2089a",
+              "defectKey": "DF-1047",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:36.616030+03:00",
+              "updatedAt": "2026-05-23 16:39:36.616030+03:00"
+            },
+            {
+              "id": "cdd24a53-98b8-41a9-985b-7c62c12180e0",
+              "defectKey": "DF-1046",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:34.818252+03:00",
+              "updatedAt": "2026-05-23 16:39:34.818252+03:00"
+            },
+            {
+              "id": "474f19ee-78eb-4d6e-8f47-0301aaa09666",
+              "defectKey": "DF-1045",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:28.331328+03:00",
+              "updatedAt": "2026-05-23 16:39:28.331328+03:00"
+            },
+            {
+              "id": "1cd6eabd-10ca-491b-9a68-c5afe43d8a96",
+              "defectKey": "DF-1044",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:25.522617+03:00",
+              "updatedAt": "2026-05-23 16:39:25.522617+03:00"
+            },
+            {
+              "id": "93380e0e-8c13-4ccc-8ddd-3f55cfe4364b",
+              "defectKey": "DF-1043",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Fixed",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "2a286f33-65bf-448e-8c63-6af8f4f6a31d",
+                "name": "yasser User",
+                "username": "new.yasser",
+                "email": "new.user@yasser.com"
+              },
+              "fixedInRelease": {
+                "id": "40000000-0000-0000-0000-000000000001",
+                "projectId": "20000000-0000-0000-0000-000000000002",
+                "releaseVersion": "2026.04",
+                "plannedDeploymentDate": "2026-04-20",
+                "actualDeploymentDate": "2026-04-21",
+                "isActive": true
+              },
+              "fixDate": "2026-05-14",
+              "closureDate": null,
+              "createdAt": "2026-05-22 23:33:08.521062+03:00",
+              "updatedAt": "2026-05-22 23:45:11.710764+03:00"
+            },
+            {
+              "id": "a9d445a3-8c1a-43d1-8d4d-9492b12b81dd",
+              "defectKey": "DF-1042",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "aisha.khan@example.com"
+              },
+              "createdBy": {
+                "id": "2a286f33-65bf-448e-8c63-6af8f4f6a31d",
+                "name": "yasser User",
+                "username": "new.yasser",
+                "email": "new.user@yasser.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-22 23:33:00.155034+03:00",
+              "updatedAt": "2026-05-22 23:33:00.155034+03:00"
+            }
+          ],
+          "pagination": {
+            "page": 1,
+            "pageSize": 10,
+            "totalItems": 7,
+            "totalPages": 1
+          }
+        },
+        "elapsedMs": 437
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains items array.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains pagination.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  ]
+}

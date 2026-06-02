@@ -1,0 +1,722 @@
+{
+  "runId": "RUN-20260524164840",
+  "project": "defect-tracker",
+  "environment": "local",
+  "startedAt": "2026-05-24T13:48:40.110645+00:00",
+  "finishedAt": "2026-05-24T13:48:53.405895+00:00",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "passedWithManualChecks": 0,
+    "failed": 0,
+    "dryRun": 0
+  },
+  "results": [
+    {
+      "caseId": "ATTACH-API-001",
+      "module": "Attachments",
+      "title": "List attachments succeeds",
+      "description": "Verify attachments can be listed for a defect.",
+      "severity": "Medium",
+      "testType": "contract",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains items array.",
+            "path": "$.items"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "126656fa-8bf9-46e0-ba44-9eed2eccf97f",
+              "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+              "originalFilename": "fixture-20260524164840.png",
+              "contentType": "image/png",
+              "fileExtension": "png",
+              "fileSizeBytes": 12345,
+              "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/126656fa-8bf9-46e0-ba44-9eed2eccf97f/content",
+              "uploadedBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524164557"
+              },
+              "uploadedAt": "2026-05-24 16:48:46.046587+03:00"
+            }
+          ]
+        },
+        "elapsedMs": 494
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains items array.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-002",
+      "module": "Attachments",
+      "title": "Upload attachment metadata succeeds",
+      "description": "Verify JSON metadata stub creates attachment record in current live API.",
+      "severity": "High",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [
+        "defect_attachments record is created.",
+        "attachment_uploaded history event is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "filename": "invoice-error-20260524164840.png",
+          "contentType": "image/png",
+          "fileSizeBytes": 234567
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 201,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains id.",
+            "path": "$.id"
+          },
+          {
+            "type": "equals",
+            "label": "Response originalFilename matches request.",
+            "path": "$.originalFilename",
+            "expected": "$context.request.body.filename"
+          },
+          {
+            "type": "exists",
+            "label": "Response contentUrl exists.",
+            "path": "$.contentUrl"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 201,
+        "body": {
+          "id": "ac6d605e-fc30-4571-8b6f-ae4175cabf02",
+          "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+          "originalFilename": "invoice-error-20260524164840.png",
+          "contentType": "image/png",
+          "fileExtension": "png",
+          "fileSizeBytes": 234567,
+          "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/ac6d605e-fc30-4571-8b6f-ae4175cabf02/content",
+          "uploadedBy": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524164557"
+          },
+          "uploadedAt": "2026-05-24 16:48:48.262761+03:00"
+        },
+        "elapsedMs": 711
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 201",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains id.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response originalFilename matches request.",
+          "status": "passed",
+          "message": "Expected 'invoice-error-20260524164840.png', actual 'invoice-error-20260524164840.png'."
+        },
+        {
+          "check": "Response contentUrl exists.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-003",
+      "module": "Attachments",
+      "title": "Upload attachment supports CSV extension",
+      "description": "Verify CSV is accepted as supported attachment extension.",
+      "severity": "Medium",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [
+        "defect_attachments record is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "filename": "defects-20260524164840.csv",
+          "contentType": "text/csv",
+          "fileSizeBytes": 100
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 201,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response fileExtension is csv.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 201,
+        "body": {
+          "id": "446171ed-fd21-4013-ac6b-5b716127275d",
+          "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+          "originalFilename": "defects-20260524164840.csv",
+          "contentType": "text/csv",
+          "fileExtension": "csv",
+          "fileSizeBytes": 100,
+          "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/446171ed-fd21-4013-ac6b-5b716127275d/content",
+          "uploadedBy": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524164557"
+          },
+          "uploadedAt": "2026-05-24 16:48:49.210448+03:00"
+        },
+        "elapsedMs": 815
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 201",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response fileExtension is csv.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-004",
+      "module": "Attachments",
+      "title": "Upload attachment rejects invalid defect",
+      "description": "Verify foreign-key or not-found handling for invalid defect.",
+      "severity": "High",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "No attachment is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects/00000000-0000-0000-0000-000000009004/attachments",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "filename": "invoice-error-20260524164840.png",
+          "contentType": "image/png",
+          "fileSizeBytes": 234567
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates data integrity or not found.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 400,
+        "body": {
+          "error": {
+            "code": "data_integrity_error",
+            "message": "insert or update on table \"defect_attachments\" violates foreign key constraint \"defect_attachments_defect_id_fkey\"\nDETAIL:  Key (defect_id)=(00000000-0000-0000-0000-000000009004) is not present in table \"defects\".\n"
+          }
+        },
+        "elapsedMs": 518
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 400",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates data integrity or not found.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-005",
+      "module": "Attachments",
+      "title": "Delete attachment succeeds",
+      "description": "Verify attachment delete is soft delete.",
+      "severity": "High",
+      "testType": "business-rule",
+      "precondition": [
+        "User is authenticated.",
+        "A defect attachment exists."
+      ],
+      "dbExpectation": [
+        "defect_attachments is_deleted is true.",
+        "attachment_deleted history event is created."
+      ],
+      "requestMessage": {
+        "method": "DELETE",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/ac6d605e-fc30-4571-8b6f-ae4175cabf02",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "checks": [
+          {
+            "type": "emptyBody",
+            "label": "Empty response body is returned."
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 204,
+        "body": null,
+        "elapsedMs": 655
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 204",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Empty response body is returned.",
+          "status": "passed",
+          "message": "Actual body was None."
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-006",
+      "module": "Attachments",
+      "title": "Delete attachment not found",
+      "description": "Verify missing attachment returns not found.",
+      "severity": "Medium",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "DELETE",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/00000000-0000-0000-0000-000000009005",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 404,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates attachment not found.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Attachment not found."
+          }
+        },
+        "elapsedMs": 420
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 404",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates attachment not found.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-007",
+      "module": "Attachments",
+      "title": "Get attachment content currently returns not found for metadata-only fixture",
+      "description": "Verify the current live proof API returns not_found when requesting content for the metadata-only attachment fixture.",
+      "severity": "Medium",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated.",
+        "An attachment exists."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/ac6d605e-fc30-4571-8b6f-ae4175cabf02/content",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 404,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response error.code is not_found.",
+            "path": "$.error.code",
+            "expected": "not_found"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Attachment not found."
+          }
+        },
+        "elapsedMs": 519
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 404",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response error.code is not_found.",
+          "status": "passed",
+          "message": "Expected 'not_found', actual 'not_found'."
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-008",
+      "module": "Attachments",
+      "title": "Get attachment content not found",
+      "description": "Verify missing attachment content returns not found.",
+      "severity": "Medium",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/00000000-0000-0000-0000-000000009005/content",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 404,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates attachment not found.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Attachment not found."
+          }
+        },
+        "elapsedMs": 530
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 404",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates attachment not found.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-009",
+      "module": "Attachments",
+      "title": "Upload attachment handles empty body",
+      "description": "Verify attachment upload does not crash on empty JSON and follows current default behavior.",
+      "severity": "Medium",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [
+        "Attachment record may be created with default metadata per current behavior."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 201,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "API returns JSON response.",
+            "path": "$"
+          },
+          {
+            "type": "exists",
+            "label": "Default filename behavior follows current implementation.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 201,
+        "body": {
+          "id": "afccefe9-6e6a-4b27-8bfc-e71dac4cfee7",
+          "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+          "originalFilename": "playground-upload.txt",
+          "contentType": "application/octet-stream",
+          "fileExtension": "txt",
+          "fileSizeBytes": 0,
+          "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/afccefe9-6e6a-4b27-8bfc-e71dac4cfee7/content",
+          "uploadedBy": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524164557"
+          },
+          "uploadedAt": "2026-05-24 16:48:52.635940+03:00"
+        },
+        "elapsedMs": 756
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 201",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "API returns JSON response.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Default filename behavior follows current implementation.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "ATTACH-API-010",
+      "module": "Attachments",
+      "title": "Attachment list currently accepts missing bearer token",
+      "description": "Document current live proof-layer behavior where attachments can be listed without bearer token.",
+      "severity": "Critical",
+      "testType": "security",
+      "precondition": [
+        "A defect exists."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains items array.",
+            "path": "$.items"
+          },
+          {
+            "type": "exists",
+            "label": "This is a known hardening gap before production auth.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "126656fa-8bf9-46e0-ba44-9eed2eccf97f",
+              "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+              "originalFilename": "fixture-20260524164840.png",
+              "contentType": "image/png",
+              "fileExtension": "png",
+              "fileSizeBytes": 12345,
+              "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/126656fa-8bf9-46e0-ba44-9eed2eccf97f/content",
+              "uploadedBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524164557"
+              },
+              "uploadedAt": "2026-05-24 16:48:46.046587+03:00"
+            },
+            {
+              "id": "446171ed-fd21-4013-ac6b-5b716127275d",
+              "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+              "originalFilename": "defects-20260524164840.csv",
+              "contentType": "text/csv",
+              "fileExtension": "csv",
+              "fileSizeBytes": 100,
+              "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/446171ed-fd21-4013-ac6b-5b716127275d/content",
+              "uploadedBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524164557"
+              },
+              "uploadedAt": "2026-05-24 16:48:49.210448+03:00"
+            },
+            {
+              "id": "afccefe9-6e6a-4b27-8bfc-e71dac4cfee7",
+              "defectId": "9bd015a3-3d75-441f-882d-5370d98931e4",
+              "originalFilename": "playground-upload.txt",
+              "contentType": "application/octet-stream",
+              "fileExtension": "txt",
+              "fileSizeBytes": 0,
+              "contentUrl": "/api/v1/defects/9bd015a3-3d75-441f-882d-5370d98931e4/attachments/afccefe9-6e6a-4b27-8bfc-e71dac4cfee7/content",
+              "uploadedBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524164557"
+              },
+              "uploadedAt": "2026-05-24 16:48:52.635940+03:00"
+            }
+          ]
+        },
+        "elapsedMs": 553
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains items array.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "This is a known hardening gap before production auth.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  ]
+}

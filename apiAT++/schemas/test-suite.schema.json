@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "apiAT++ Test Suite",
+  "type": "object",
+  "required": ["module", "basePath", "testCases"],
+  "properties": {
+    "module": { "type": "string" },
+    "basePath": { "type": "string" },
+    "testCases": {
+      "type": "array",
+      "items": { "$ref": "test-case.schema.json" }
+    }
+  }
+}

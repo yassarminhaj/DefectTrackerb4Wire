@@ -1,0 +1,58 @@
+# Python caches and test output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node/package caches
+node_modules/
+.cache/
+.parcel-cache/
+.vite/
+.next/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Flask/runtime data
+.env
+.env.*
+!.env.example
+instance/
+uploads/
+logs/
+*.log
+*.bak
+*.bak.*
+*.tmp
+
+# Database/runtime volumes and backups
+postgres_data/
+database/backups/database/*
+database/backups/files/*
+!database/backups/database/.gitkeep
+!database/backups/files/.gitkeep
+
+# Local nested Git metadata preserved during root backup setup
+.nested-git-metadata-backup/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace

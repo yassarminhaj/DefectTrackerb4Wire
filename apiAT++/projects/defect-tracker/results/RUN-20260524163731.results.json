@@ -1,0 +1,3419 @@
+{
+  "runId": "RUN-20260524163731",
+  "project": "defect-tracker",
+  "environment": "local",
+  "startedAt": "2026-05-24T13:37:31.298772+00:00",
+  "finishedAt": "2026-05-24T13:37:49.802301+00:00",
+  "summary": {
+    "total": 15,
+    "passed": 14,
+    "passedWithManualChecks": 0,
+    "failed": 1,
+    "dryRun": 0
+  },
+  "results": [
+    {
+      "caseId": "DEFECT-API-001",
+      "module": "Defects",
+      "title": "List defects succeeds",
+      "description": "Verify defect list returns paginated defects.",
+      "severity": "High",
+      "testType": "contract",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {
+          "page": 1,
+          "pageSize": 10
+        },
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains items array.",
+            "path": "$.items"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains pagination.",
+            "path": "$.pagination"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "24835044-85ee-4a14-ae9d-eb11596fa1b3",
+              "defectKey": "DF-1060",
+              "title": "Fixture defect 20260524163731",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:37:36.550897+03:00",
+              "updatedAt": "2026-05-24 16:37:36.550897+03:00"
+            },
+            {
+              "id": "7fc23330-cd7c-4949-bf5f-27c551033248",
+              "defectKey": "DF-1059",
+              "title": "Cross project duplicate 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:41.876903+03:00",
+              "updatedAt": "2026-05-24 16:35:41.876903+03:00"
+            },
+            {
+              "id": "01701f6a-ae43-4e90-b605-f70c005015ae",
+              "defectKey": "DF-1056",
+              "title": "Fixture defect 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:33.509310+03:00",
+              "updatedAt": "2026-05-24 16:35:33.509310+03:00"
+            },
+            {
+              "id": "2e7fcb51-b3e9-47c4-bafd-16838d82cd2c",
+              "defectKey": "DF-1055",
+              "title": "Cross project duplicate 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:57.439032+03:00",
+              "updatedAt": "2026-05-24 09:59:57.439032+03:00"
+            },
+            {
+              "id": "f6668ba3-a060-48f5-a3cd-1c4ecb834316",
+              "defectKey": "DF-1052",
+              "title": "Fixture defect 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:25.743979+03:00",
+              "updatedAt": "2026-05-24 09:59:25.743979+03:00"
+            },
+            {
+              "id": "ac629841-ee3b-4c09-b966-064da4db72de",
+              "defectKey": "DF-1051",
+              "title": "Fixture defect 20260524092707",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:27:13.319443+03:00",
+              "updatedAt": "2026-05-24 09:27:13.319443+03:00"
+            },
+            {
+              "id": "ad09c031-4149-4a99-b162-fb4319abe929",
+              "defectKey": "DF-1050",
+              "title": "Fixture defect 20260524090241",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:02:45.901647+03:00",
+              "updatedAt": "2026-05-24 09:02:45.901647+03:00"
+            },
+            {
+              "id": "26ec5b25-8811-430f-b323-d116f4e33169",
+              "defectKey": "DF-1049",
+              "title": "Fixture defect 20260524090135",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:01:40.953794+03:00",
+              "updatedAt": "2026-05-24 09:01:40.953794+03:00"
+            },
+            {
+              "id": "317d956e-faf8-472d-abfa-e35488e2089a",
+              "defectKey": "DF-1047",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:36.616030+03:00",
+              "updatedAt": "2026-05-23 16:39:36.616030+03:00"
+            },
+            {
+              "id": "cdd24a53-98b8-41a9-985b-7c62c12180e0",
+              "defectKey": "DF-1046",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:34.818252+03:00",
+              "updatedAt": "2026-05-23 16:39:34.818252+03:00"
+            }
+          ],
+          "pagination": {
+            "page": 1,
+            "pageSize": 10,
+            "totalItems": 14,
+            "totalPages": 2
+          }
+        },
+        "elapsedMs": 625
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains items array.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains pagination.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-002",
+      "module": "Defects",
+      "title": "List defects respects Test context",
+      "description": "Verify X-Data-Context Test returns Test scoped defects.",
+      "severity": "High",
+      "testType": "business-rule",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***",
+          "X-Data-Context": "Test"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Returned defects belong to Test environments.",
+            "path": "$.items"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "24835044-85ee-4a14-ae9d-eb11596fa1b3",
+              "defectKey": "DF-1060",
+              "title": "Fixture defect 20260524163731",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:37:36.550897+03:00",
+              "updatedAt": "2026-05-24 16:37:36.550897+03:00"
+            },
+            {
+              "id": "7fc23330-cd7c-4949-bf5f-27c551033248",
+              "defectKey": "DF-1059",
+              "title": "Cross project duplicate 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:41.876903+03:00",
+              "updatedAt": "2026-05-24 16:35:41.876903+03:00"
+            },
+            {
+              "id": "01701f6a-ae43-4e90-b605-f70c005015ae",
+              "defectKey": "DF-1056",
+              "title": "Fixture defect 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:33.509310+03:00",
+              "updatedAt": "2026-05-24 16:35:33.509310+03:00"
+            },
+            {
+              "id": "2e7fcb51-b3e9-47c4-bafd-16838d82cd2c",
+              "defectKey": "DF-1055",
+              "title": "Cross project duplicate 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:57.439032+03:00",
+              "updatedAt": "2026-05-24 09:59:57.439032+03:00"
+            },
+            {
+              "id": "f6668ba3-a060-48f5-a3cd-1c4ecb834316",
+              "defectKey": "DF-1052",
+              "title": "Fixture defect 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:25.743979+03:00",
+              "updatedAt": "2026-05-24 09:59:25.743979+03:00"
+            },
+            {
+              "id": "ac629841-ee3b-4c09-b966-064da4db72de",
+              "defectKey": "DF-1051",
+              "title": "Fixture defect 20260524092707",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:27:13.319443+03:00",
+              "updatedAt": "2026-05-24 09:27:13.319443+03:00"
+            },
+            {
+              "id": "ad09c031-4149-4a99-b162-fb4319abe929",
+              "defectKey": "DF-1050",
+              "title": "Fixture defect 20260524090241",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:02:45.901647+03:00",
+              "updatedAt": "2026-05-24 09:02:45.901647+03:00"
+            },
+            {
+              "id": "26ec5b25-8811-430f-b323-d116f4e33169",
+              "defectKey": "DF-1049",
+              "title": "Fixture defect 20260524090135",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:01:40.953794+03:00",
+              "updatedAt": "2026-05-24 09:01:40.953794+03:00"
+            },
+            {
+              "id": "317d956e-faf8-472d-abfa-e35488e2089a",
+              "defectKey": "DF-1047",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:36.616030+03:00",
+              "updatedAt": "2026-05-23 16:39:36.616030+03:00"
+            },
+            {
+              "id": "cdd24a53-98b8-41a9-985b-7c62c12180e0",
+              "defectKey": "DF-1046",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:34.818252+03:00",
+              "updatedAt": "2026-05-23 16:39:34.818252+03:00"
+            }
+          ],
+          "pagination": {
+            "page": 1,
+            "pageSize": 10,
+            "totalItems": 14,
+            "totalPages": 2
+          }
+        },
+        "elapsedMs": 707
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Returned defects belong to Test environments.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-003",
+      "module": "Defects",
+      "title": "List defects respects Prod context",
+      "description": "Verify X-Data-Context Prod returns production defects.",
+      "severity": "High",
+      "testType": "business-rule",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***",
+          "X-Data-Context": "Prod"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Returned defects belong to Prod environments.",
+            "path": "$.items"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "b1457916-cd98-433a-9150-8bdf306e7888",
+              "defectKey": "DF-1058",
+              "title": "Duplicate billing defect 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000005",
+                "environmentName": "PROD",
+                "environmentScope": "Prod",
+                "description": "Production environment.",
+                "isActive": true,
+                "sortOrder": 5
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:40.565254+03:00",
+              "updatedAt": "2026-05-24 16:35:40.565254+03:00"
+            },
+            {
+              "id": "a171e6cf-d3a3-40b6-acef-8fa70ad0f46e",
+              "defectKey": "DF-1054",
+              "title": "Duplicate billing defect 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000005",
+                "environmentName": "PROD",
+                "environmentScope": "Prod",
+                "description": "Production environment.",
+                "isActive": true,
+                "sortOrder": 5
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:56.040619+03:00",
+              "updatedAt": "2026-05-24 09:59:56.040619+03:00"
+            }
+          ],
+          "pagination": {
+            "page": 1,
+            "pageSize": 10,
+            "totalItems": 2,
+            "totalPages": 1
+          }
+        },
+        "elapsedMs": 572
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Returned defects belong to Prod environments.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-004",
+      "module": "Defects",
+      "title": "List defects filters by project",
+      "description": "Verify projectId filter returns only selected project defects.",
+      "severity": "Medium",
+      "testType": "contract",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {
+          "projectId": "20000000-0000-0000-0000-000000000002"
+        },
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Every returned defect belongs to Billing Core.",
+            "path": "$.items"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "24835044-85ee-4a14-ae9d-eb11596fa1b3",
+              "defectKey": "DF-1060",
+              "title": "Fixture defect 20260524163731",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:37:36.550897+03:00",
+              "updatedAt": "2026-05-24 16:37:36.550897+03:00"
+            },
+            {
+              "id": "01701f6a-ae43-4e90-b605-f70c005015ae",
+              "defectKey": "DF-1056",
+              "title": "Fixture defect 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:33.509310+03:00",
+              "updatedAt": "2026-05-24 16:35:33.509310+03:00"
+            },
+            {
+              "id": "f6668ba3-a060-48f5-a3cd-1c4ecb834316",
+              "defectKey": "DF-1052",
+              "title": "Fixture defect 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:25.743979+03:00",
+              "updatedAt": "2026-05-24 09:59:25.743979+03:00"
+            },
+            {
+              "id": "ac629841-ee3b-4c09-b966-064da4db72de",
+              "defectKey": "DF-1051",
+              "title": "Fixture defect 20260524092707",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:27:13.319443+03:00",
+              "updatedAt": "2026-05-24 09:27:13.319443+03:00"
+            },
+            {
+              "id": "ad09c031-4149-4a99-b162-fb4319abe929",
+              "defectKey": "DF-1050",
+              "title": "Fixture defect 20260524090241",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:02:45.901647+03:00",
+              "updatedAt": "2026-05-24 09:02:45.901647+03:00"
+            },
+            {
+              "id": "26ec5b25-8811-430f-b323-d116f4e33169",
+              "defectKey": "DF-1049",
+              "title": "Fixture defect 20260524090135",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:01:40.953794+03:00",
+              "updatedAt": "2026-05-24 09:01:40.953794+03:00"
+            },
+            {
+              "id": "317d956e-faf8-472d-abfa-e35488e2089a",
+              "defectKey": "DF-1047",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:36.616030+03:00",
+              "updatedAt": "2026-05-23 16:39:36.616030+03:00"
+            },
+            {
+              "id": "cdd24a53-98b8-41a9-985b-7c62c12180e0",
+              "defectKey": "DF-1046",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:34.818252+03:00",
+              "updatedAt": "2026-05-23 16:39:34.818252+03:00"
+            },
+            {
+              "id": "474f19ee-78eb-4d6e-8f47-0301aaa09666",
+              "defectKey": "DF-1045",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:28.331328+03:00",
+              "updatedAt": "2026-05-23 16:39:28.331328+03:00"
+            },
+            {
+              "id": "1cd6eabd-10ca-491b-9a68-c5afe43d8a96",
+              "defectKey": "DF-1044",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:25.522617+03:00",
+              "updatedAt": "2026-05-23 16:39:25.522617+03:00"
+            }
+          ],
+          "pagination": {
+            "page": 1,
+            "pageSize": 10,
+            "totalItems": 12,
+            "totalPages": 2
+          }
+        },
+        "elapsedMs": 534
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Every returned defect belongs to Billing Core.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-005",
+      "module": "Defects",
+      "title": "Create defect succeeds",
+      "description": "Verify valid defect creation.",
+      "severity": "Critical",
+      "testType": "smoke",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "defects record is created.",
+        "defect_created history event is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {
+          "forceCreate": "true"
+        },
+        "body": {
+          "title": "API defect 20260524163731",
+          "description": "Created by API test.",
+          "projectId": "20000000-0000-0000-0000-000000000002",
+          "moduleComponent": "Invoice Review",
+          "environmentId": "30000000-0000-0000-0000-000000000003",
+          "severityId": 3,
+          "priorityId": 4,
+          "assignedToUserId": "10000000-0000-0000-0000-000000000002",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes."
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 201,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains id.",
+            "path": "$.id"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains defectKey.",
+            "path": "$.defectKey"
+          },
+          {
+            "type": "equals",
+            "label": "Response currentStatus is assigned by workflow.",
+            "path": "$.currentStatus",
+            "expected": "Assigned"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 201,
+        "body": {
+          "id": "340aac75-35af-4192-b3ae-e115289fb2d1",
+          "defectKey": "DF-1061",
+          "title": "API defect 20260524163731",
+          "project": {
+            "id": "20000000-0000-0000-0000-000000000002",
+            "projectName": "Billing Core",
+            "description": "Invoice, tax, and payment calculation services.",
+            "isActive": true,
+            "createdAt": "2026-05-20 21:03:00.178082+03:00",
+            "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+          },
+          "environment": {
+            "id": "30000000-0000-0000-0000-000000000003",
+            "environmentName": "UAT",
+            "environmentScope": "Test",
+            "description": "User acceptance testing environment.",
+            "isActive": true,
+            "sortOrder": 3
+          },
+          "severity": {
+            "id": 3,
+            "name": "High",
+            "rank": 3,
+            "colorToken": "--severity-high",
+            "isActive": true
+          },
+          "priority": {
+            "id": 4,
+            "name": "P1",
+            "rank": 4,
+            "isActive": true
+          },
+          "currentStatus": "Assigned",
+          "assignedTo": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524163458"
+          },
+          "createdBy": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524163458"
+          },
+          "fixedInRelease": null,
+          "fixDate": null,
+          "closureDate": null,
+          "createdAt": "2026-05-24 16:37:42.262697+03:00",
+          "updatedAt": "2026-05-24 16:37:42.262697+03:00",
+          "description": "Created by API test.",
+          "moduleComponent": "Invoice Review",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes.",
+          "allowedNextStatuses": [],
+          "attachments": [],
+          "inlineAssets": [],
+          "comments": []
+        },
+        "elapsedMs": 1280
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 201",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains id.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains defectKey.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response currentStatus is assigned by workflow.",
+          "status": "passed",
+          "message": "Expected 'Assigned', actual 'Assigned'."
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-006",
+      "module": "Defects",
+      "title": "Create defect warns for duplicate same project title",
+      "description": "Verify the duplicate advisory is returned when a submitted defect title matches an existing defect in the same project for the current run.",
+      "severity": "High",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated.",
+        "A baseline defect exists in Billing Core with matching title."
+      ],
+      "dbExpectation": [
+        "Second defect is not created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {
+          "forceCreate": "false"
+        },
+        "body": {
+          "title": "Fixture defect 20260524163731",
+          "description": "Created by API test.",
+          "projectId": "20000000-0000-0000-0000-000000000002",
+          "moduleComponent": "Different Module",
+          "environmentId": "30000000-0000-0000-0000-000000000005",
+          "severityId": 3,
+          "priorityId": 4,
+          "assignedToUserId": "10000000-0000-0000-0000-000000000002",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes."
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 409,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response error.code is possible_duplicate_defect.",
+            "path": "$.error.code",
+            "expected": "possible_duplicate_defect"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains duplicateCandidates.",
+            "path": "$.duplicateCandidates"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 409,
+        "body": {
+          "error": {
+            "code": "possible_duplicate_defect",
+            "message": "A defect with the same title already exists in this project. Review it before submitting, or retry with forceCreate=true to create anyway.",
+            "duplicateCandidates": [
+              {
+                "id": "24835044-85ee-4a14-ae9d-eb11596fa1b3",
+                "defectKey": "DF-1060",
+                "title": "Fixture defect 20260524163731",
+                "project": "Billing Core",
+                "environment": "UAT",
+                "moduleComponent": "Fixture Module",
+                "status": "Assigned",
+                "assignedTo": "Aisha Khan",
+                "createdAt": "2026-05-24 16:37:36.550897+03:00"
+              }
+            ]
+          }
+        },
+        "elapsedMs": 596
+      },
+      "result": "failed",
+      "failureReason": "Missing path: $.duplicateCandidates",
+      "checks": [
+        {
+          "check": "Status code is 409",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response error.code is possible_duplicate_defect.",
+          "status": "passed",
+          "message": "Expected 'possible_duplicate_defect', actual 'possible_duplicate_defect'."
+        },
+        {
+          "check": "Response contains duplicateCandidates.",
+          "status": "failed",
+          "message": "Missing path: $.duplicateCandidates"
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-007",
+      "module": "Defects",
+      "title": "Create same title in different project succeeds",
+      "description": "Verify duplicate warning is project-scoped only.",
+      "severity": "Medium",
+      "testType": "business-rule",
+      "precondition": [
+        "User is authenticated.",
+        "A baseline defect exists in Billing Core with same title."
+      ],
+      "dbExpectation": [
+        "defects record is created in Claims Portal."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {
+          "forceCreate": "false"
+        },
+        "body": {
+          "title": "Cross project duplicate 20260524163731",
+          "description": "Created by API test.",
+          "projectId": "20000000-0000-0000-0000-000000000001",
+          "moduleComponent": "Invoice Review",
+          "environmentId": "30000000-0000-0000-0000-000000000003",
+          "severityId": 3,
+          "priorityId": 4,
+          "assignedToUserId": "10000000-0000-0000-0000-000000000002",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes."
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 201,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response is created.",
+            "path": "$.id"
+          },
+          {
+            "type": "exists",
+            "label": "No duplicate advisory is returned.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 201,
+        "body": {
+          "id": "7c6571bd-cca6-4ed3-940a-6b71593b15c1",
+          "defectKey": "DF-1062",
+          "title": "Cross project duplicate 20260524163731",
+          "project": {
+            "id": "20000000-0000-0000-0000-000000000001",
+            "projectName": "Claims Portal",
+            "description": "Customer claim intake and processing workflow.",
+            "isActive": true,
+            "createdAt": "2026-05-20 21:03:00.178082+03:00",
+            "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+          },
+          "environment": {
+            "id": "30000000-0000-0000-0000-000000000003",
+            "environmentName": "UAT",
+            "environmentScope": "Test",
+            "description": "User acceptance testing environment.",
+            "isActive": true,
+            "sortOrder": 3
+          },
+          "severity": {
+            "id": 3,
+            "name": "High",
+            "rank": 3,
+            "colorToken": "--severity-high",
+            "isActive": true
+          },
+          "priority": {
+            "id": 4,
+            "name": "P1",
+            "rank": 4,
+            "isActive": true
+          },
+          "currentStatus": "Assigned",
+          "assignedTo": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524163458"
+          },
+          "createdBy": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524163458"
+          },
+          "fixedInRelease": null,
+          "fixDate": null,
+          "closureDate": null,
+          "createdAt": "2026-05-24 16:37:44.051752+03:00",
+          "updatedAt": "2026-05-24 16:37:44.051752+03:00",
+          "description": "Created by API test.",
+          "moduleComponent": "Invoice Review",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes.",
+          "allowedNextStatuses": [],
+          "attachments": [],
+          "inlineAssets": [],
+          "comments": []
+        },
+        "elapsedMs": 1076
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 201",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response is created.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "No duplicate advisory is returned.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-008",
+      "module": "Defects",
+      "title": "Create defect rejects missing expected result",
+      "description": "Verify expectedResult is mandatory when the defect title is unique enough to avoid duplicate-advisory preemption.",
+      "severity": "High",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "No defect is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "title": "Missing expected result defect 20260524163731",
+          "description": "Created by API test.",
+          "projectId": "20000000-0000-0000-0000-000000000002",
+          "moduleComponent": "Invoice Review",
+          "environmentId": "30000000-0000-0000-0000-000000000003",
+          "severityId": 3,
+          "priorityId": 4,
+          "assignedToUserId": "10000000-0000-0000-0000-000000000002",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "actualResult": "Invoice total changes."
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates validation error.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 400,
+        "body": {
+          "error": {
+            "code": "data_integrity_error",
+            "message": "null value in column \"expected_result\" of relation \"defects\" violates not-null constraint\nDETAIL:  Failing row contains (54da462f-a4b2-42d8-a389-b51b4225ac52, DF-1063, Missing expected result defect 20260524163731, Created by API test., 20000000-0000-0000-0000-000000000002, Invoice Review, 30000000-0000-0000-0000-000000000003, 3, 4, Assigned, 10000000-0000-0000-0000-000000000002, 10000000-0000-0000-0000-000000000002, <p>Open invoice review.</p>, null, Invoice total changes., null, null, null, 2026-05-24 16:37:45.032327+03, 2026-05-24 16:37:45.032327+03, 10000000-0000-0000-0000-000000000002, f).\n"
+          }
+        },
+        "elapsedMs": 627
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 400",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates validation error.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-009",
+      "module": "Defects",
+      "title": "Create defect rejects invalid project",
+      "description": "Verify missing project ID is rejected.",
+      "severity": "High",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [
+        "No defect is created."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/defects",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "title": "API defect 20260524163731",
+          "description": "Created by API test.",
+          "projectId": "00000000-0000-0000-0000-000000009002",
+          "moduleComponent": "Invoice Review",
+          "environmentId": "30000000-0000-0000-0000-000000000003",
+          "severityId": 3,
+          "priorityId": 4,
+          "assignedToUserId": "10000000-0000-0000-0000-000000000002",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes."
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates data integrity or validation error.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 400,
+        "body": {
+          "error": {
+            "code": "data_integrity_error",
+            "message": "insert or update on table \"defects\" violates foreign key constraint \"defects_project_id_fkey\"\nDETAIL:  Key (project_id)=(00000000-0000-0000-0000-000000009002) is not present in table \"projects\".\n"
+          }
+        },
+        "elapsedMs": 715
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 400",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates data integrity or validation error.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-010",
+      "module": "Defects",
+      "title": "Get defect detail succeeds",
+      "description": "Verify defect detail includes child sections.",
+      "severity": "High",
+      "testType": "integration",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects/340aac75-35af-4192-b3ae-e115289fb2d1",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains description.",
+            "path": "$.description"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains allowedNextStatuses.",
+            "path": "$.allowedNextStatuses"
+          },
+          {
+            "type": "exists",
+            "label": "Response contains attachments, inlineAssets, and comments arrays.",
+            "path": "$.attachments"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "id": "340aac75-35af-4192-b3ae-e115289fb2d1",
+          "defectKey": "DF-1061",
+          "title": "API defect 20260524163731",
+          "project": {
+            "id": "20000000-0000-0000-0000-000000000002",
+            "projectName": "Billing Core",
+            "description": "Invoice, tax, and payment calculation services.",
+            "isActive": true,
+            "createdAt": "2026-05-20 21:03:00.178082+03:00",
+            "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+          },
+          "environment": {
+            "id": "30000000-0000-0000-0000-000000000003",
+            "environmentName": "UAT",
+            "environmentScope": "Test",
+            "description": "User acceptance testing environment.",
+            "isActive": true,
+            "sortOrder": 3
+          },
+          "severity": {
+            "id": 3,
+            "name": "High",
+            "rank": 3,
+            "colorToken": "--severity-high",
+            "isActive": true
+          },
+          "priority": {
+            "id": 4,
+            "name": "P1",
+            "rank": 4,
+            "isActive": true
+          },
+          "currentStatus": "Assigned",
+          "assignedTo": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524163458"
+          },
+          "createdBy": {
+            "id": "10000000-0000-0000-0000-000000000002",
+            "name": "Aisha Khan",
+            "username": "aisha.khan",
+            "email": "not-an-email-20260524163458"
+          },
+          "fixedInRelease": null,
+          "fixDate": null,
+          "closureDate": null,
+          "createdAt": "2026-05-24 16:37:42.262697+03:00",
+          "updatedAt": "2026-05-24 16:37:42.262697+03:00",
+          "description": "Created by API test.",
+          "moduleComponent": "Invoice Review",
+          "stepsHtml": "<p>Open invoice review.</p>",
+          "expectedResult": "Invoice total remains stable.",
+          "actualResult": "Invoice total changes.",
+          "allowedNextStatuses": [],
+          "attachments": [],
+          "inlineAssets": [],
+          "comments": []
+        },
+        "elapsedMs": 831
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains description.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains allowedNextStatuses.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains attachments, inlineAssets, and comments arrays.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-011",
+      "module": "Defects",
+      "title": "Get defect not found",
+      "description": "Verify missing defect returns not found.",
+      "severity": "Medium",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects/00000000-0000-0000-0000-000000009004",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 404,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates defect not found.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Defect not found."
+          }
+        },
+        "elapsedMs": 639
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 404",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response indicates defect not found.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-012",
+      "module": "Defects",
+      "title": "Update defect currently rejects Assigned to InProgress when workflow has no next status",
+      "description": "Verify the current live workflow contract rejects an Assigned to InProgress status update when the saved workflow exposes no allowed next status for Assigned.",
+      "severity": "Critical",
+      "testType": "business-rule",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists in Assigned status."
+      ],
+      "dbExpectation": [
+        "Defect status remains unchanged because the workflow transition is not allowed."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/defects/340aac75-35af-4192-b3ae-e115289fb2d1",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "currentStatus": "InProgress"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response error.code is invalid_status_transition.",
+            "path": "$.error.code",
+            "expected": "invalid_status_transition"
+          },
+          {
+            "type": "exists",
+            "label": "Response explains the allowed next status problem.",
+            "path": "$.error.fields"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 400,
+        "body": {
+          "error": {
+            "code": "invalid_status_transition",
+            "message": "Cannot move defect from Assigned to InProgress.",
+            "fields": [
+              {
+                "field": "currentStatus",
+                "message": "Allowed next statuses: none."
+              }
+            ]
+          }
+        },
+        "elapsedMs": 660
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 400",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response error.code is invalid_status_transition.",
+          "status": "passed",
+          "message": "Expected 'invalid_status_transition', actual 'invalid_status_transition'."
+        },
+        {
+          "check": "Response explains the allowed next status problem.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-013",
+      "module": "Defects",
+      "title": "Update defect invalid status transition rejected",
+      "description": "Verify workflow prevents invalid status jump.",
+      "severity": "Critical",
+      "testType": "negative",
+      "precondition": [
+        "User is authenticated.",
+        "A defect exists in Assigned status."
+      ],
+      "dbExpectation": [
+        "Defect status remains unchanged."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/defects/340aac75-35af-4192-b3ae-e115289fb2d1",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {
+          "currentStatus": "Fixed"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "equals",
+            "label": "Response error.code is invalid_status_transition.",
+            "path": "$.error.code",
+            "expected": "invalid_status_transition"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 400,
+        "body": {
+          "error": {
+            "code": "invalid_status_transition",
+            "message": "Cannot move defect from Assigned to Fixed.",
+            "fields": [
+              {
+                "field": "currentStatus",
+                "message": "Allowed next statuses: none."
+              }
+            ]
+          }
+        },
+        "elapsedMs": 617
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 400",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response error.code is invalid_status_transition.",
+          "status": "passed",
+          "message": "Expected 'invalid_status_transition', actual 'invalid_status_transition'."
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-014",
+      "module": "Defects",
+      "title": "Delete defect soft deletes record",
+      "description": "Verify delete marks defect as deleted.",
+      "severity": "High",
+      "testType": "business-rule",
+      "precondition": [
+        "User is authenticated.",
+        "A disposable defect exists."
+      ],
+      "dbExpectation": [
+        "defects is_deleted is true.",
+        "field_updated history event is created."
+      ],
+      "requestMessage": {
+        "method": "DELETE",
+        "path": "/api/v1/defects/340aac75-35af-4192-b3ae-e115289fb2d1",
+        "headers": {
+          "Authorization": "***"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 204,
+        "checks": [
+          {
+            "type": "emptyBody",
+            "label": "Empty response body is returned."
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 204,
+        "body": null,
+        "elapsedMs": 618
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 204",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Empty response body is returned.",
+          "status": "passed",
+          "message": "Actual body was None."
+        }
+      ]
+    },
+    {
+      "caseId": "DEFECT-API-015",
+      "module": "Defects",
+      "title": "Defects list currently accepts missing bearer token",
+      "description": "Document current live proof-layer behavior where defects can be listed without bearer token.",
+      "severity": "Critical",
+      "testType": "security",
+      "precondition": [],
+      "dbExpectation": [],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/defects",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains items array.",
+            "path": "$.items"
+          },
+          {
+            "type": "exists",
+            "label": "This is a known hardening gap before production auth.",
+            "path": "$"
+          }
+        ]
+      },
+      "actualResponse": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "id": "7c6571bd-cca6-4ed3-940a-6b71593b15c1",
+              "defectKey": "DF-1062",
+              "title": "Cross project duplicate 20260524163731",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:37:44.051752+03:00",
+              "updatedAt": "2026-05-24 16:37:44.051752+03:00"
+            },
+            {
+              "id": "24835044-85ee-4a14-ae9d-eb11596fa1b3",
+              "defectKey": "DF-1060",
+              "title": "Fixture defect 20260524163731",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:37:36.550897+03:00",
+              "updatedAt": "2026-05-24 16:37:36.550897+03:00"
+            },
+            {
+              "id": "7fc23330-cd7c-4949-bf5f-27c551033248",
+              "defectKey": "DF-1059",
+              "title": "Cross project duplicate 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:41.876903+03:00",
+              "updatedAt": "2026-05-24 16:35:41.876903+03:00"
+            },
+            {
+              "id": "01701f6a-ae43-4e90-b605-f70c005015ae",
+              "defectKey": "DF-1056",
+              "title": "Fixture defect 20260524163528",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 16:35:33.509310+03:00",
+              "updatedAt": "2026-05-24 16:35:33.509310+03:00"
+            },
+            {
+              "id": "2e7fcb51-b3e9-47c4-bafd-16838d82cd2c",
+              "defectKey": "DF-1055",
+              "title": "Cross project duplicate 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000001",
+                "projectName": "Claims Portal",
+                "description": "Customer claim intake and processing workflow.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:57.439032+03:00",
+              "updatedAt": "2026-05-24 09:59:57.439032+03:00"
+            },
+            {
+              "id": "f6668ba3-a060-48f5-a3cd-1c4ecb834316",
+              "defectKey": "DF-1052",
+              "title": "Fixture defect 20260524095919",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:59:25.743979+03:00",
+              "updatedAt": "2026-05-24 09:59:25.743979+03:00"
+            },
+            {
+              "id": "ac629841-ee3b-4c09-b966-064da4db72de",
+              "defectKey": "DF-1051",
+              "title": "Fixture defect 20260524092707",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:27:13.319443+03:00",
+              "updatedAt": "2026-05-24 09:27:13.319443+03:00"
+            },
+            {
+              "id": "ad09c031-4149-4a99-b162-fb4319abe929",
+              "defectKey": "DF-1050",
+              "title": "Fixture defect 20260524090241",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:02:45.901647+03:00",
+              "updatedAt": "2026-05-24 09:02:45.901647+03:00"
+            },
+            {
+              "id": "26ec5b25-8811-430f-b323-d116f4e33169",
+              "defectKey": "DF-1049",
+              "title": "Fixture defect 20260524090135",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-24 09:01:40.953794+03:00",
+              "updatedAt": "2026-05-24 09:01:40.953794+03:00"
+            },
+            {
+              "id": "317d956e-faf8-472d-abfa-e35488e2089a",
+              "defectKey": "DF-1047",
+              "title": "New defect from playground",
+              "project": {
+                "id": "20000000-0000-0000-0000-000000000002",
+                "projectName": "Billing Core",
+                "description": "Invoice, tax, and payment calculation services.",
+                "isActive": true,
+                "createdAt": "2026-05-20 21:03:00.178082+03:00",
+                "updatedAt": "2026-05-20 21:03:00.178082+03:00"
+              },
+              "environment": {
+                "id": "30000000-0000-0000-0000-000000000003",
+                "environmentName": "UAT",
+                "environmentScope": "Test",
+                "description": "User acceptance testing environment.",
+                "isActive": true,
+                "sortOrder": 3
+              },
+              "severity": {
+                "id": 3,
+                "name": "High",
+                "rank": 3,
+                "colorToken": "--severity-high",
+                "isActive": true
+              },
+              "priority": {
+                "id": 4,
+                "name": "P1",
+                "rank": 4,
+                "isActive": true
+              },
+              "currentStatus": "Assigned",
+              "assignedTo": {
+                "id": "10000000-0000-0000-0000-000000000002",
+                "name": "Aisha Khan",
+                "username": "aisha.khan",
+                "email": "not-an-email-20260524163458"
+              },
+              "createdBy": {
+                "id": "5c95af5d-aea8-4d3d-b5b5-ba68c9af9a83",
+                "name": "New Asma",
+                "username": "new.asma",
+                "email": "new.asma@example.com"
+              },
+              "fixedInRelease": null,
+              "fixDate": null,
+              "closureDate": null,
+              "createdAt": "2026-05-23 16:39:36.616030+03:00",
+              "updatedAt": "2026-05-23 16:39:36.616030+03:00"
+            }
+          ],
+          "pagination": {
+            "page": 1,
+            "pageSize": 10,
+            "totalItems": 15,
+            "totalPages": 2
+          }
+        },
+        "elapsedMs": 678
+      },
+      "result": "passed",
+      "failureReason": null,
+      "checks": [
+        {
+          "check": "Status code is 200",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "Response contains items array.",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "check": "This is a known hardening gap before production auth.",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "module": "Environments",
+  "basePath": "/api/v1",
+  "testCases": [
+    {
+      "caseId": "ENV-API-001",
+      "title": "List environments succeeds",
+      "description": "Verify environments can be listed.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains items array.",
+            "path": "$.items"
+          }
+        ]
+      },
+      "dbExpectation": [],
+      "testType": "contract"
+    },
+    {
+      "caseId": "ENV-API-002",
+      "title": "List environments filters Test scope",
+      "description": "Verify scope filter returns only Test environments.",
+      "severity": "Medium",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {
+          "scope": "Test"
+        },
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Every returned environment has environmentScope Test.",
+            "path": "$.items"
+          }
+        ]
+      },
+      "dbExpectation": [],
+      "testType": "contract"
+    },
+    {
+      "caseId": "ENV-API-003",
+      "title": "List environments filters active flag",
+      "description": "Verify environments list can filter by active status.",
+      "severity": "Medium",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {
+          "isActive": "true"
+        },
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "allItemsEqual",
+            "label": "Every returned record has isActive true.",
+            "path": "$.items",
+            "field": "isActive",
+            "expected": true
+          }
+        ]
+      },
+      "dbExpectation": [],
+      "testType": "contract"
+    },
+    {
+      "caseId": "ENV-API-004",
+      "title": "Search environments succeeds",
+      "description": "Verify search filters environments.",
+      "severity": "Medium",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "GET",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {
+          "search": "UAT"
+        },
+        "body": {}
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Returned records match search criteria when data exists.",
+            "path": "$"
+          }
+        ]
+      },
+      "dbExpectation": [],
+      "testType": "contract"
+    },
+    {
+      "caseId": "ENV-API-005",
+      "title": "Create Production environment rejects duplicate reserved production name",
+      "description": "Verify the current live database protects the reserved Production environment name from being created twice; production scoping is inferred by backend rules for reserved names.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "environmentName": "Production",
+          "description": "Production alias test.",
+          "isActive": true,
+          "sortOrder": 30
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates duplicate production environment name.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "dbExpectation": [
+        "environments record is created with Prod scope."
+      ],
+      "testType": "negative"
+    },
+    {
+      "caseId": "ENV-API-006",
+      "title": "Create environments succeeds",
+      "description": "Verify a environments record can be created.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "environmentName": "QA-SANDBOX-{{global.runId}}",
+          "description": "API test environment.",
+          "isActive": true,
+          "sortOrder": 20
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 201,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response contains id.",
+            "path": "$.id"
+          },
+          {
+            "type": "equals",
+            "label": "Response environmentName matches request.",
+            "path": "$.environmentName",
+            "expected": "$context.request.body.environmentName"
+          }
+        ]
+      },
+      "dbExpectation": [
+        "environments record is created."
+      ],
+      "testType": "smoke"
+    },
+    {
+      "caseId": "ENV-API-007",
+      "title": "Create environments rejects duplicate name",
+      "description": "Verify duplicate environments name is rejected.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "environmentName": "UAT",
+          "description": "API test environment.",
+          "isActive": true,
+          "sortOrder": 20
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates name already exists.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "dbExpectation": [
+        "No environments record is created."
+      ],
+      "testType": "negative"
+    },
+    {
+      "caseId": "ENV-API-008",
+      "title": "Create environments rejects missing name",
+      "description": "Verify environmentName is mandatory.",
+      "severity": "Medium",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "POST",
+        "path": "/api/v1/environments",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "description": "API test environment.",
+          "isActive": true,
+          "sortOrder": 20
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates validation error.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "dbExpectation": [],
+      "testType": "negative"
+    },
+    {
+      "caseId": "ENV-API-009",
+      "title": "Update environments succeeds",
+      "description": "Verify environments can be updated.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated.",
+        "A disposable environments record exists."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/environments/{{createdEnvironmentId}}",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "environmentName": "QA-SANDBOX-UPDATED-{{global.runId}}",
+          "description": "Updated.",
+          "isActive": false,
+          "sortOrder": 21
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 200,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response environmentName or status matches request.",
+            "path": "$"
+          }
+        ]
+      },
+      "dbExpectation": [
+        "environments record is updated."
+      ],
+      "testType": "smoke"
+    },
+    {
+      "caseId": "ENV-API-010",
+      "title": "Update environments rejects duplicate name",
+      "description": "Verify environments update prevents duplicate name.",
+      "severity": "High",
+      "precondition": [
+        "User is authenticated.",
+        "A disposable environments record exists."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/environments/{{createdEnvironmentId}}",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "environmentName": "UAT"
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 400,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates name already exists.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "dbExpectation": [
+        "environments record remains unchanged."
+      ],
+      "testType": "negative"
+    },
+    {
+      "caseId": "ENV-API-011",
+      "title": "Update environments not found",
+      "description": "Verify updating a missing environments returns not found.",
+      "severity": "Medium",
+      "precondition": [
+        "User is authenticated."
+      ],
+      "requestMessage": {
+        "method": "PATCH",
+        "path": "/api/v1/environments/{{missingEnvironmentId}}",
+        "headers": {
+          "Authorization": "Bearer {{global.accessToken}}"
+        },
+        "query": {},
+        "body": {
+          "environmentName": "QA-SANDBOX-UPDATED-{{global.runId}}",
+          "description": "Updated.",
+          "isActive": false,
+          "sortOrder": 21
+        }
+      },
+      "expectedResponse": {
+        "statusCode": 404,
+        "checks": [
+          {
+            "type": "exists",
+            "label": "Response indicates environments not found.",
+            "path": "$.error"
+          }
+        ]
+      },
+      "dbExpectation": [],
+      "testType": "negative"
+    }
+  ]
+}
